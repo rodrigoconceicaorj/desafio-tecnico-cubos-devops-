@@ -64,25 +64,29 @@
     <button onclick="fetchAPI()">Verificar Backend e Banco</button>
     <script>
       async function fetchAPI() {
-        const result = await fetch("/api", { mode: 'no-cors' })
-          .then(response => response.json())
+        try {
+          const response = await fetch("/api");
+          const result = await response.json();
 
-        if (result?.database) {
-          const h2 = document.createElement("h2");
-          h2.innerHTML = "Database is up";
-          document.body.appendChild(h2);
-        }
+          if (result?.database) {
+            const h2 = document.createElement("h2");
+            h2.innerHTML = "Database is up";
+            document.body.appendChild(h2);
+          }
 
-        if (result?.userAdmin) {
-          const h2 = document.createElement("h2");
-          h2.innerHTML = "Migration runned";
-          document.body.appendChild(h2);
-        }
+          if (result?.userAdmin) {
+            const h2 = document.createElement("h2");
+            h2.innerHTML = "Migration runned";
+            document.body.appendChild(h2);
+          }
 
-        if (result?.database && result?.userAdmin) {
-          const button = document.querySelector("button");
-          button.disabled = true;
-          button.classList.add("disabled");
+          if (result?.database && result?.userAdmin) {
+            const button = document.querySelector("button");
+            button.disabled = true;
+            button.classList.add("disabled");
+          }
+        } catch (error) {
+          console.error("Erro ao chamar /api:", error);
         }
       }
     </script>
