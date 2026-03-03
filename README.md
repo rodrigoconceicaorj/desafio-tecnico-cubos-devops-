@@ -21,7 +21,7 @@ frontend/     → HTML + CSS + JS + Dockerfile
 backend/      → código Node + Dockerfile
 sql/          → script.sql (cria tabelas)
 nginx.conf    → regras do proxy
-docker-compose.yaml → alternativa para rodar a mesma stack sem Terraform.
+docker-compose.yaml → validacao local(rapido para simples execução)
 infra/        → arquivos Terraform
 
 Como rodar (duas opções – escolha uma)
@@ -45,7 +45,10 @@ Teste principal (o que prova que está tudo certo)
 Abre http://localhost no navegador
 Clica no botão “Verificar Backend e Banco”
 Deve aparecer exatamente isso:textDatabase is up
-Migration runned
+Migration executada
+
+Healthcheck (opcional para validar rápido)
+http://localhost/health
 
 Credenciais usadas (só pra local)
 
@@ -64,6 +67,5 @@ Restart always nos containers
 O que pode melhorar (se quiser ir além)
 
 Colocar senhas em Vault / secrets manager
-Adicionar healthcheck de verdade
 Colocar Prometheus + Grafana
 Fazer CI/CD pro terraform apply

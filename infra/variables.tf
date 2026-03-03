@@ -7,6 +7,7 @@ variable "db_pass" {
     type = string
     description = "senha do postgres"
     sensitive = true
+    default = "secure_p4$$w0rd"
 }
 
 variable "db_name" {
